@@ -95,16 +95,3 @@ def get_shap(modelName, model, x, pred):
         columns=cols
     )
     return shap_df, base_values, prob_df
-
-def get_text(key):
-    from translations import translations
-    lang = st.session_state.get('language', 'en')
-    return translations.get(lang, translations['en']).get(key, key)
-
-def render_language_selector():
-    st.sidebar.selectbox("🌐 Language / Idioma / 语言", ['en', 'es', 'zh'], 
-                        format_func=lambda x: {'en': 'English', 'es': 'Español', 'zh': '中文'}[x],
-                        key='language',
-                        on_change=st.rerun)
-
-
