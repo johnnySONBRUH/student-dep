@@ -1,0 +1,1 @@
+Student depression, health issues, and stress affect many students worldwide. CareCompass aims to mitigate this widespread issue by using machine learning to identify students at risk. 

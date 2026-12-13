@@ -4,74 +4,68 @@
 
 ```
 student-depression-etc-model/
-├── 📄 README.md                    # Quick start guide and instructions
-├── 📄 WRITE_UP.md                  # Technical documentation and analysis notes
+├── 📄 README.md                    # Project overview, tech stack, and model metrics
+├── 📄 WRITE_UP.md                  # Technical documentation and detailed analysis
+├── 📄 pitch.md                     # Project proposal/pitch documentation
+├── 📄 pre.md                       # Preliminary analysis notes
 ├── 📄 requirements.txt             # Python dependencies
 ├── 📄 packages.txt                 # Additional package specifications
-├── 📄 streamlit_app.py            # Main entry point (alias)
+├── 📄 streamlit_app.py            # Main entry point for the Streamlit app
 │
 ├── 📄 utils.py                    # Shared utilities: model loading, SHAP computation
-├── 📄 trainAll.py                 # Script to train and save all models together
-├── 📄 compare.py                  # Model comparison and analysis utility
+├── 📄 trainAll.py                 # Script to train and save all models
+├── 📄 compare.py                  # Model performance comparison utility
+├── 📄 inspectData.py              # Data exploration and inspection utility
 │
-├── 📄 depression.py               # Train Depression prediction model
-├── 📄 health.py                   # Train Health risk prediction model
-├── 📄 stress.py                   # Train Stress level prediction model
+├── 📄 depression.py               # Train/Load Depression prediction model
+├── 📄 health.py                   # Train/Load Health risk prediction model
+├── 📄 stress.py                   # Train/Load Stress level prediction model
 │
 ├── models/                       # Pickled trained models
 │   ├── depression.pkl            # Trained depression classifier
 │   ├── health.pkl                # Trained health risk classifier
 │   └── stress.pkl                # Trained stress level classifier
 │
-├── pages/                        # Streamlit app pages
-│   ├── home.py                   # Welcome/Home page for the app
-│   ├── classifier.py             # Main prediction interface with forms
-│   │
-├── charts/                       # Generated model evaluation plots
-│   ├── depression/              # Depression model metrics charts
-│   ├── health/                  # Health model metrics charts
-│   └── stress/                  # Stress model metrics charts
+├── pages/                        # Streamlit app interface pages
+│   ├── home.py                   # Welcome page
+│   └── classifier.py             # Main prediction interface
 │
+├── charts/                       # Generated model evaluation plots
+│   ├── health/                   # Performance charts for Health model
+│   └── stress/                   # Performance charts for Stress model
+│
+├── demo/                         # Demo images/screenshots
 ├── .gitignore                    # Git ignore rules
 │
-├── [Datasets]                   # Training datasets
+├── [Datasets]                    # Raw training data
 │   ├── Depression Student Dataset.csv
 │   ├── StressLevelDataset.csv
 │   └── student_health_data.csv
 │
-└── __pycache__/                 # Python bytecode cache (auto-generated)
+└── __pycache__/                  # Python bytecode cache (auto-generated)
 ```
 
 ## 🎯 Key Components
 
 ### **Core Model Files** (`*.py`)
 | File | Purpose |
-|------|---------|
-| `depression.py` | Trains XGBoost classifier for depression risk prediction |
-| `health.py` | Trains Random Forest/Gradient Boosting for health risk assessment |
-| `stress.py` | Trains model for stress level classification (Low/Medium/High) |
-| `trainAll.py` | Batch training script for all three models |
+| :--- | :--- |
+| `depression.py` | Trains/manages depression risk prediction model |
+| `health.py` | Trains/manages health risk assessment model |
+| `stress.py` | Trains/manages stress level classification model |
+| `trainAll.py` | Batch training and serialization for all models |
 
 ### **Streamlit App** (`pages/`)
-- **`home.py`**: Welcome page with app introduction and navigation links
-- **`classifier.py`**: Main assessment interface featuring:
-  - Interactive forms organized by category
-  - Real-time predictions across all three models
-  - SHAP value visualizations (bar charts & tables)
-  - PDF report generation button
+- **`home.py`**: Introduction to the project and user navigation.
+- **`classifier.py`**: Primary interface for user data input and model inference, featuring SHAP-based interpretability.
 
 ### **Utility Files**
-- **`utils.py`**: Shared functions including:
-  - `load_models()`: Loads pickle files safely
-  - `get_shap()`: Computes SHAP explanations with binary/multiclass handling
-- **`compare.py`**: Model performance comparison and analysis tool
-- **`streamlit_app.py`**: Legacy entry point (redirects to pages/)
+- **`utils.py`**: Core helper functions (model loading, SHAP calculation).
+- **`compare.py`**: Analysis script comparing model metrics.
+- **`inspectData.py`**: Exploratory data analysis tool.
 
 ### **Output Storage** (`charts/`)
-Organized by model, each containing:
-- Accuracy, F1-score, Precision, Recall comparisons
-- ROC AUC curves
-- Negative log loss comparisons
+Contains visual metrics (accuracy, F1-macro, ROC-AUC, Log Loss) for the trained models.
 
 ## 🚀 Quick Start
 
@@ -79,35 +73,20 @@ Organized by model, each containing:
 # 1. Install dependencies
 pip install -r requirements.txt
 
-# 2. Train models (optional, if not pre-trained)
+# 2. Train models (if not already present in /models)
 python trainAll.py
 
 # 3. Run the Streamlit app
-cd pages
-streamlit run classifier.py
+streamlit run streamlit_app.py
 ```
 
-## 🔗 File Relationships
+## 📊 Model Overview
 
-```
-trainAll.py ──┬──> depression.py ──> models/depression.pkl
-               ├──> health.py ───> models/health.pkl
-               └──> stress.py ───> models/stress.pkl
-
-utils.py ─────────────> load_models(), get_shap() (used by classifier.py)
-
-classifier.py ──> loads from models/*.pkl and utils.py functions
-                 └── generates PDF reports via weasyprint
-```
-
-## 📊 Model Types
-
-| Model | Type | Classes | Features Used |
-|-------|------|---------|---------------|
-| **Depression** | Binary Classifier (XGBoost/RandomForest) | No/Yes | Gender, Age, Sleep, Diet, Suicidal thoughts, Family history, etc. |
-| **Health** | Multiclass Classifier (Random Forest/Gradient Boosting) | Low/Moderate/High | Vital signs, physical activity, mood, sleep quality, academic load |
-| **Stress** | Multiclass Classifier (XGBoost) | Low/Medium/High | 20+ psychological & environmental factors including anxiety, self-esteem, social support, bullying |
+| Model | Type | Classes | Features Key |
+| :--- | :--- | :--- | :--- |
+| **Depression** | Binary Classifier | Yes/No | Demographics, Lifestyle, History |
+| **Health** | Multiclass Classifier | Low/Moderate/High | Vital signs, Activity, Sleep |
+| **Stress** | Multiclass Classifier | Low/Medium/High | Psych/Environmental Factors |
 
 ---
-
 *Last updated: December 2026*
