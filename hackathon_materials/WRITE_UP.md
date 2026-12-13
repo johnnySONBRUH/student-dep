@@ -12,9 +12,9 @@ CareCompass aims to mitigate this widespread issue and increase awareness by usi
 
 CareCompass uses three Kaggle datasets, each corresponding to a specific use case: depression, health issues, and stress. The features used by each model are summarised below.
 
-- **Depression model (`depression.pkl`)**: daily study hours, sleep hours, screen time, and more are used to predict whether a student is at risk of depression. Trained on 502 rows of data using a HistGradientBoostingClassifier.
-- **Health issue model (`health.pkl`)**: heart rate, BMI, water intake, and more are used to predict one's health condition. Trained on 414 rows of data after undergoing undersampling using a RandomForestClassifier.
-- **Stress model (`stress.pkl`)**: daily study hours, sleep hours, screen time, and more are used to predict stress level. Trained on 1100 rows of data using a HistGradientBoostingClassifier.
+- **Depression model (`depression.pkl`)**: sleep duration, financial stress, study hours, and more are used to predict whether a student is at risk of depression. Trained on 502 rows of data using a HistGradientBoostingClassifier.
+- **Health issue model (`health.pkl`)**: heart rate, systolic and diastolic blood pressure, and more are used to predict one's health condition. Trained on 414 rows of data after undergoing undersampling using a RandomForestClassifier.
+- **Stress model (`stress.pkl`)**: anxiety level, self-esteem level, academic performance, and more are used to predict stress level. Trained on 1100 rows of data using a HistGradientBoostingClassifier.
 
 Each classifier had its hyperparameters carefully tuned to maximise performance and minimise overfitting as well as underfitting.
 
@@ -29,8 +29,6 @@ Each model was trained and evaluated using stratified 5-fold cross-validation wi
 ## 5. Results
 
 The cross-validated performance of the three saved models is summarised in the table below.
-
-Updated overall table with the `stress.pkl` row replaced by the new values:
 
 | Model | Accuracy | Recall | Precision | F1 | ROC-AUC OvR | Neg. log loss | Average Precision |
 |---|---:|---:|---:|---:|---:|---:|---:|
