@@ -32,7 +32,6 @@ def trainDepression():
     kf = KFold(n_splits=5,shuffle=True,random_state=42)
     for score in ['accuracy','recall','precision','f1','roc_auc_ovr','neg_log_loss','average_precision']:
         scores = cross_val_score(model,x,y,cv=kf,scoring=score)
-        #print(f'FOLD {score.upper()}: {scores}')
         print(f'MEAN {score.upper()}: {scores.mean():.3f} (+/- {scores.std():.3f})')
     model.fit(x,y)
     return {'model':model,'enc':oe}

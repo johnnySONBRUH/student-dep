@@ -39,7 +39,6 @@ def trainHealth():
             scores = cross_val_score(model,x,y,cv=kf,scoring=macro_ap_scorer)
         else:
             scores = cross_val_score(model,x,y,cv=kf,scoring=score)
-        #print(f'FOLD {score.upper()}: {scores}')
         print(f'MEAN {score.upper()}: {scores.mean():.3f} (+/- {scores.std():.3f})')
     model.fit(x,y)
     return {'model':model,'enc':oe}

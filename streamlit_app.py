@@ -1,6 +1,6 @@
 import streamlit as st
 
-st.set_page_config(page_title="Well-being Predictor", layout="wide")
+st.set_page_config(page_title="CareCompass", layout="wide")
 
 pg = st.navigation([
     st.Page("pages/home.py", title="Home"),

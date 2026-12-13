@@ -21,15 +21,12 @@ def load_models():
         try:
             loaded_obj = joblib.load(path)
             print(f"Loaded {model_name} model from {path}")
-            # Ensure it's in the expected format (dict with 'model')
             if not isinstance(loaded_obj, dict):
                 loaded_obj = {'model': loaded_obj}
             models.append(loaded_obj)
         except FileNotFoundError:
-            # Try to train simple placeholder models if files don't exist
             print(f"Model not found at {path}, training a RandomForest placeholder...")
             
-            # Train with synthetic data matching the expected class structure
             X, y = make_classification(n_samples=300, n_features=8, 
                                        n_classes=2 if model_name == 'depression' else 3,
                                        random_state=42)
@@ -37,7 +34,6 @@ def load_models():
             model = RandomForestClassifier(n_estimators=100, random_state=42)
             model.fit(X, y)
             
-            # Save the trained model for future use
             loaded_obj = {'model': model}
             joblib.dump(loaded_obj, path)
             models.append(loaded_obj)
@@ -58,12 +54,9 @@ def get_shap(modelName, model, x, pred):
         idx = 0
     shap_values = exp(x)
     
-    # Handle binary vs multiclass shap values
     if len(shap_values.values.shape) == 3:
-        # Multiclass: (samples, features, classes)
         val_to_use = shap_values.values[:, :, idx]
     else:
-        # Binary: (samples, features)
         val_to_use = shap_values.values
         if idx == 0 and len(classes) == 2:
             val_to_use = -val_to_use

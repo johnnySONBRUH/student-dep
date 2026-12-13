@@ -173,7 +173,6 @@ def create_prediction_summary(df: pd.DataFrame, depression_result: Dict,
         'stress_level': stress_result['prediction']
     }, index=df.index)
     
-    # Append probabilities as separate columns if needed
     for model_name, result in [('Depression', depression_result), 
                                 ('Health', health_result), 
                                 ('Stress', stress_result)]:
@@ -403,7 +402,6 @@ def render_prediction_form():
             }
         }
     }
-    # Feature specifications for human-friendly widgets, grouped by category
     FEATURE_SPECS = {
         'Age': ('number', (15, 60, 21), 'Demographics & Academics'),
         'Gender': ('selectbox', ['Female', 'Male'], 'Demographics & Academics'),
@@ -461,7 +459,6 @@ def render_prediction_form():
             
             inputs = {}
             
-            # Categorize features
             categories = {
                 'Demographics & Academics': [],
                 'Lifestyle & Health Habits': [],
@@ -512,13 +509,11 @@ def render_prediction_form():
                         if feature in config.get('mappings', {}):
                             try:
                                 mapping = config['mappings'][feature]
-                                # Handle both string labels and potentially numeric values
                                 if val in mapping:
                                     model_inputs[feature] = mapping[val]
                                 elif str(val) in mapping:
                                     model_inputs[feature] = mapping[str(val)]
                                 else:
-                                    # Fallback: try to match by key if val is numeric
                                     model_inputs[feature] = val
                             except KeyError:
                                 st.error(f"Mapping error for model '{model_name}', feature '{feature}' with value '{val}'. Available keys: {list(mapping.keys())}")

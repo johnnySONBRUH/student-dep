@@ -1,10 +1,8 @@
-﻿import streamlit as st
+import streamlit as st
 import pandas as pd
 
-# --- Page config must be the FIRST Streamlit command ---
-st.set_page_config(page_title="CareCompass Home", page_icon="🧭", layout="wide")
+st.set_page_config(page_title="CareCompass Home", page_icon="??", layout="wide")
 
-# --- Theme handling ---
 themes = {
     "light": {
         "theme.base": "light",
@@ -39,8 +37,7 @@ with st.container(horizontal=True, horizontal_alignment="right"):
     if st.button(f'{('light' if st.session_state.theme == 'light' else 'dark').title()} Mode'):
         updateTheme(st.session_state.theme)
 
-# --- Header ---
-st.title("🧭 CareCompass")
+st.title("?? CareCompass")
 st.markdown(
     "### Machine Learning for Early Detection of Student Depression, Health Issues, and Stress"
 )
@@ -48,7 +45,7 @@ st.markdown(
 st.markdown(
     """
 CareCompass uses machine learning to help identify students who may be at risk of
-**depression**, **health issues**, or **stress** — so that counsellors, friends, and
+**depression**, **health issues**, or **stress** � so that counsellors, friends, and
 family can offer earlier support instead of letting cases go unnoticed.
 """
 )
@@ -58,7 +55,7 @@ st.markdown(
 <div style='text-align: center; padding: 20px;'>
     <h3>Ready to explore the models?</h3>
     <div style="display: flex; justify-content: center; gap: 20px;">
-        <a href="/classifier" style="text-decoration: none;"><button style="background-color: #FF4B4B; color: white; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer;">🚀 Run Assessment</button></a>
+        <a href="/classifier" style="text-decoration: none;"><button style="background-color: #FF4B4B; color: white; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer;">?? Run Assessment</button></a>
     </div>
 </div>
 """,
@@ -67,7 +64,6 @@ st.markdown(
 
 st.markdown("---")
 
-# --- Problem statement ---
 st.header("1. The Problem")
 
 st.write(
@@ -84,7 +80,6 @@ change that by flagging at-risk students early.
 """
 )
 
-# --- Solution overview ---
 st.header("2. Our Solution")
 
 st.write(
@@ -92,7 +87,7 @@ st.write(
 CareCompass uses machine learning to identify students at risk of depression, health
 issues, or stress. Data obtained via surveys or questionnaires is input into the machine
 learning models to obtain risk predictions for the student. Counsellors and others can
-then provide earlier help and pay more attention to those in need — instead of allowing
+then provide earlier help and pay more attention to those in need � instead of allowing
 matters to worsen or slip by unnoticed.
 """
 )
