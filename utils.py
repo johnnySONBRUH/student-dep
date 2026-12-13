@@ -7,8 +7,8 @@ import numpy as np
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.datasets import make_classification
 
-@st.cache_resource
-def load_models(ttl=3600):
+@st.cache_resource(ttl=3600)
+def load_models():
     """Load or create models if pickle files don't exist."""
     model_paths = {
         'depression': 'models/depression.pkl',
