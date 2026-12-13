@@ -370,7 +370,7 @@ def render_prediction_form():
         'Depression': {
             'features': ['Gender', 'Age', 'Academic Pressure', 'Study Satisfaction', 
                          'Sleep Duration', 'Dietary Habits', 'Have you ever had suicidal thoughts ?', 
-                         'Study Hours', 'Financial Stress', 'Family History of Mental Illness'],
+                         'Study_Hours', 'Financial Stress', 'Family History of Mental Illness'],
             'mappings': {
                 'Gender': {'Female': 0, 'Male': 1},
                 'Sleep Duration': {'5-6 hours': 0, 'Less than 5 hours': 1, 'More than 8 hours': 2, '7-8 hours': 3},
@@ -392,13 +392,14 @@ def render_prediction_form():
         },
         'Stress': {
             'features': ['anxiety_level', 'self_esteem', 'mental_health_history', 'depression', 
-                         'headache', 'blood_pressure', 'Sleep_Quality', 'breathing_problem',
+                         'headache', 'Sleep_Quality', 'breathing_problem',
                          'noise_level', 'living_conditions', 'safety', 'basic_needs',
                          'academic_performance', 'study_load', 'teacher_student_relationship',
                          'future_career_concerns', 'social_support', 'peer_pressure',
                          'extracurricular_activities', 'bullying'],
             'mappings': {
-                'Sleep_Quality': {'Poor': 0, 'Moderate': 1, 'Good': 2}
+                'Sleep_Quality': {'Poor': 0, 'Moderate': 1, 'Good': 2},
+                'mental_health_history':{'Yes':1,'No':0}
             }
         }
     }
@@ -414,11 +415,10 @@ def render_prediction_form():
         'Sleep_Quality': ('selectbox', ['Poor', 'Moderate', 'Good'], 'Lifestyle & Health Habits'),
 
         'Mood': ('selectbox', ['Stressed', 'Neutral', 'Happy'], 'Psychological & Well-being'),
-        'Study_Hours': ('number', (0, 60, 20), 'Demographics & Academics'),
+        'Study_Hours': ('number', (0, 168, 4), 'Demographics & Academics'),
         'Project_Hours': ('number', (0, 40, 15), 'Demographics & Academics'),
         'Academic Pressure': ('slider', (1, 5, 3), 'Demographics & Academics'),
         'Study Satisfaction': ('slider', (1, 5, 3), 'Demographics & Academics'),
-        'Study Hours': ('number', (0, 16, 4), 'Demographics & Academics'),
         'Financial Stress': ('slider', (1, 5, 2), 'Demographics & Academics'),
         'academic_performance': ('slider', (0, 5, 3), 'Demographics & Academics'),
         'study_load': ('slider', (0, 5, 3), 'Demographics & Academics'),
@@ -430,11 +430,10 @@ def render_prediction_form():
         'self_esteem': ('slider', (0, 30, 18), 'Psychological & Well-being'),
         'depression': ('slider', (0, 27, 4), 'Psychological & Well-being'),
         'mental_health_status': ('selectbox', ['stable', 'moderate', 'poor'], 'Psychological & Well-being'),
-        'mental_health_history': ('selectbox', [0, 1], 'Psychological & Well-being'),
+        'mental_health_history': ('selectbox', ['No', 'Yes'], 'Psychological & Well-being'),
         'Family History of Mental Illness': ('selectbox', ['No', 'Yes'], 'Psychological & Well-being'),
         'Have you ever had suicidal thoughts ?': ('selectbox', ['No', 'Yes'], 'Psychological & Well-being'),
         'headache': ('slider', (0, 5, 1), 'Psychological & Well-being'),
-        'blood_pressure': ('selectbox', [1, 2, 3], 'Psychological & Well-being'),
         'breathing_problem': ('slider', (0, 5, 0), 'Psychological & Well-being'),
         'social_relationships': ('selectbox', ['good', 'average', 'poor'], 'Environment & Social Factors'),
         'social_support': ('slider', (0, 3, 2), 'Environment & Social Factors'),

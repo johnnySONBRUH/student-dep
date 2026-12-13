@@ -30,11 +30,13 @@ Each model was trained and evaluated using stratified 5-fold cross-validation wi
 
 The cross-validated performance of the three saved models is summarised in the table below.
 
+Updated overall table with the `stress.pkl` row replaced by the new values:
+
 | Model | Accuracy | Recall | Precision | F1 | ROC-AUC OvR | Neg. log loss | Average Precision |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `depression.pkl` | 0.898 ± 0.047 | 0.919 ± 0.052 | 0.885 ± 0.041 | 0.901 ± 0.042 | 0.967 ± 0.024 | -0.261 ± 0.069 | 0.971 ± 0.018 |
 | `health.pkl` | 0.751 ± 0.027 | 0.749 ± 0.033 | 0.772 ± 0.042 | 0.709 ± 0.038 | 0.833 ± 0.007 | -0.744 ± 0.013 | 0.721 ± 0.018 |
-| `stress.pkl` | 0.889 ± 0.019 | 0.890 ± 0.020 | 0.891 ± 0.018 | 0.889 ± 0.019 | 0.985 ± 0.005 | -0.244 ± 0.047 | 0.974 ± 0.008 |
+| `stress.pkl` | 0.885 ± 0.023 | 0.886 ± 0.023 | 0.886 ± 0.022 | 0.885 ± 0.023 | 0.985 ± 0.004 | -0.256 ± 0.023 | 0.974 ± 0.007 |
 
 \* Macro-averaged. For `depression.pkl`, recall, precision, and F1 are non-macro (binary). Negative log loss is from `sklearn.metrics.neg_log_loss`; values closer to 0 are better.
 

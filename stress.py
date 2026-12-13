@@ -25,7 +25,7 @@ def trainStress():
     )
     data = pd.read_csv("StressLevelDataset.csv",index_col=False)
     x,y = data, data['stress_level']
-    x = x.drop(columns=['depression','stress_level'])
+    x = x.drop(columns=['depression','stress_level','blood_pressure'])
     kf = KFold(n_splits=5,shuffle=True,random_state=42)
     for score in ['accuracy','recall_macro','precision_macro','f1_macro','roc_auc_ovr','neg_log_loss','average_precision_score_macro']:
         if score == 'average_precision_score_macro':
