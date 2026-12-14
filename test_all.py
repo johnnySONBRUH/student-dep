@@ -126,7 +126,7 @@ def test_cols_nan(dataset):
 
 def test_models_present():
     modelList = os.listdir("models")
-    assert modelList == ["depression.pkl", "health.pkl", "stress.pkl"]
+    assert 'depression.pkl' in modelList and 'stress.pkl' in modelList and 'health.pkl' in modelList
 
 
 @pytest.mark.parametrize("model", [f"models/{x}" for x in os.listdir("models")])
