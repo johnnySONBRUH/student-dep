@@ -1,70 +1,71 @@
-import pandas as pd
-
 import joblib
-import streamlit as st
-import shap
 import numpy as np
-from sklearn.ensemble import RandomForestClassifier
+import pandas as pd
+import shap
+import streamlit as st
 from sklearn.datasets import make_classification
+from sklearn.ensemble import RandomForestClassifier
+
 
 @st.cache_resource(ttl=3600)
 def load_models():
     """Load or create models if pickle files don't exist."""
     model_paths = {
-        'depression': 'models/depression.pkl',
-        'health': 'models/health.pkl', 
-        'stress': 'models/stress.pkl'
+        "depression": "models/depression.pkl",
+        "health": "models/health.pkl",
+        "stress": "models/stress.pkl",
     }
-    
+
     models = []
     for model_name, path in model_paths.items():
         try:
             loaded_obj = joblib.load(path)
             print(f"Loaded {model_name} model from {path}")
             if not isinstance(loaded_obj, dict):
-                loaded_obj = {'model': loaded_obj}
+                loaded_obj = {"model": loaded_obj}
             models.append(loaded_obj)
         except FileNotFoundError:
             print(f"Model not found at {path}, training a RandomForest placeholder...")
-            
-            X, y = make_classification(n_samples=300, n_features=8, 
-                                       n_classes=2 if model_name == 'depression' else 3,
-                                       random_state=42)
-            
+
+            X, y = make_classification(
+                n_samples=300,
+                n_features=8,
+                n_classes=2 if model_name == "depression" else 3,
+                random_state=42,
+            )
+
             model = RandomForestClassifier(n_estimators=100, random_state=42)
             model.fit(X, y)
-            
-            loaded_obj = {'model': model}
+
+            loaded_obj = {"model": model}
             joblib.dump(loaded_obj, path)
             models.append(loaded_obj)
-    
+
     return models
+
 
 def get_shap(modelName, model, x, pred):
     exp = shap.TreeExplainer(model)
     classes = list(model.classes_)
     wordClasses = {
-        'health': ['Low', 'Moderate', 'High'],
-        'stress': ['Low', 'Medium', 'High'],
-        'depression': ['No', 'Yes']
+        "health": ["Low", "Moderate", "High"],
+        "stress": ["Low", "Medium", "High"],
+        "depression": ["No", "Yes"],
     }
     try:
         idx = classes.index(pred)
     except ValueError:
         idx = 0
     shap_values = exp(x)
-    
+
     if len(shap_values.values.shape) == 3:
         val_to_use = shap_values.values[:, :, idx]
     else:
         val_to_use = shap_values.values
         if idx == 0 and len(classes) == 2:
             val_to_use = -val_to_use
-            
-    shap_df = pd.DataFrame(
-        np.round(val_to_use, 3),
-        columns=x.columns.tolist()
-    )
+
+    shap_df = pd.DataFrame(np.round(val_to_use, 3), columns=x.columns.tolist())
     base_values = pd.DataFrame(
         x,
         columns=x.columns.tolist(),
@@ -81,10 +82,7 @@ def get_shap(modelName, model, x, pred):
     if len(bv_flat) == 1 and len(cols) == 2:
         bv_flat = np.array([1 - bv_flat[0], bv_flat[0]])
     elif len(bv_flat) != len(cols):
-        cols = [f'class_{i}' for i in range(len(bv_flat))]
+        cols = [f"class_{i}" for i in range(len(bv_flat))]
 
-    prob_df = pd.DataFrame(
-        [np.round(bv_flat, 3)],
-        columns=cols
-    )
+    prob_df = pd.DataFrame([np.round(bv_flat, 3)], columns=cols)
     return shap_df, base_values, prob_df

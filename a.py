@@ -1,1 +1,1 @@
-print(['No','Yes'] * 100)
+print(["No", "Yes"] * 100)
