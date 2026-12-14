@@ -12,54 +12,9 @@ from utils import get_shap, load_models
 
 
 def check_cols(dataset):
-    mapp = {
-        "health": [
-            "Age",
-            "Gender",
-            "Heart_Rate",
-            "Blood_Pressure_Systolic",
-            "Blood_Pressure_Diastolic",
-            "Stress_Level_Self_Report",
-            "Physical_Activity",
-            "Sleep_Quality",
-            "Mood",
-            "Study_Hours",
-            "Project_Hours",
-        ],
-        "stress": [
-            "anxiety_level",
-            "self_esteem",
-            "mental_health_history",
-            "headache",
-            "sleep_quality",
-            "breathing_problem",
-            "noise_level",
-            "living_conditions",
-            "safety",
-            "basic_needs",
-            "academic_performance",
-            "study_load",
-            "teacher_student_relationship",
-            "future_career_concerns",
-            "social_support",
-            "peer_pressure",
-            "extracurricular_activities",
-            "bullying",
-        ],
-        "depression": [
-            "Gender",
-            "Age",
-            "Academic Pressure",
-            "Study Satisfaction",
-            "Sleep Duration",
-            "Dietary Habits",
-            "Have you ever had suicidal thoughts ?",
-            "Study Hours",
-            "Financial Stress",
-            "Family History of Mental Illness",
-        ],
-    }
+    x,model = None,None
     if dataset == "depression":
+        model = joblib.load('models/depression.pkl')
         data = pd.read_csv("Depression Student Dataset.csv", index_col=False)
         data["Family History of Mental Illness"] = data[
             "Family History of Mental Illness"
@@ -76,13 +31,13 @@ def check_cols(dataset):
         data["Depression"] = data["Depression"].map({"Yes": 1, "No": 0})
         x, y = data, data["Depression"]
         x = x.drop(columns=["Depression"])
-        cols = list(x.columns)
     elif dataset == "stress":
+        model = joblib.load('models/stress.pkl')
         data = pd.read_csv("StressLevelDataset.csv", index_col=False)
         x, y = data, data["stress_level"]
         x = x.drop(columns=["depression", "stress_level", "blood_pressure"])
-        cols = list(x.columns)
     elif dataset == "health":
+        model = joblib.load('models/health.pkl')
         data = pd.read_csv("student_health_data.csv", index_col=False)
         data["Gender"] = data["Gender"].map({"F": 0, "M": 1})
         col_order = ["Physical_Activity", "Sleep_Quality", "Mood", "Health_Risk_Level"]
@@ -96,10 +51,9 @@ def check_cols(dataset):
         x = x.drop(
             columns=["Stress_Level_Biosensor", "Student_ID", "Health_Risk_Level"]
         )
-        cols = list(x.columns)
-    print(cols)
-    return mapp[dataset] == cols
-
+    print(x,model)
+    assert model['model'].n_features_in_ == len(x.columns)
+check_cols('health')
 
 def check_cols_nan(dataset):
     datasets = {
