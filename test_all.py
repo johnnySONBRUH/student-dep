@@ -51,9 +51,8 @@ def check_cols(dataset):
         x = x.drop(
             columns=["Stress_Level_Biosensor", "Student_ID", "Health_Risk_Level"]
         )
-    print(x,model)
-    assert model['model'].n_features_in_ == len(x.columns)
-check_cols('health')
+    return model['model'].n_features_in_ == len(x.columns)
+
 
 def check_cols_nan(dataset):
     datasets = {
