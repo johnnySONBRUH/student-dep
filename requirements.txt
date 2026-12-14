@@ -7,3 +7,4 @@ weasyprint
 matplotlib
 numpy
 typing
+pytest
