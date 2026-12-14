@@ -38,7 +38,7 @@ with st.container(horizontal=True, horizontal_alignment="right"):
     ):
         updateTheme(st.session_state.theme)
 
-st.title("?? CareCompass")
+st.title("🧭 CareCompass")
 st.markdown(
     "### Machine Learning for Early Detection of Student Depression, Health Issues, and Stress"
 )
@@ -56,7 +56,7 @@ st.markdown(
 <div style='text-align: center; padding: 20px;'>
     <h3>Ready to explore the models?</h3>
     <div style="display: flex; justify-content: center; gap: 20px;">
-        <a href="/classifier" style="text-decoration: none;"><button style="background-color: #FF4B4B; color: white; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer;">?? Run Assessment</button></a>
+        <a href="/classifier" style="text-decoration: none;"><button style="background-color: #FF4B4B; color: white; padding: 12px 24px; border-radius: 8px; font-size: 16px; cursor: pointer;">Run Assessment</button></a>
     </div>
 </div>
 """,
