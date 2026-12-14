@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 
-st.set_page_config(page_title="CareCompass Home", page_icon="??", layout="wide")
+st.set_page_config(page_title="CareCompass Home", page_icon="ðŸ§­", layout="wide")
 
 themes = {
     "light": {
@@ -45,7 +45,7 @@ st.markdown(
 st.markdown(
     """
 CareCompass uses machine learning to help identify students who may be at risk of
-**depression**, **health issues**, or **stress** — so that counsellors, friends, and
+**depression**, **health issues**, or **stress** so that counsellors, friends, and
 family can offer earlier support instead of letting cases go unnoticed.
 """
 )
@@ -87,7 +87,7 @@ st.write(
 CareCompass uses machine learning to identify students at risk of depression, health
 issues, or stress. Data obtained via surveys or questionnaires is input into the machine
 learning models to obtain risk predictions for the student. Counsellors and others can
-then provide earlier help and pay more attention to those in need — instead of allowing
+then provide earlier help and pay more attention to those in need ï¿½ instead of allowing
 matters to worsen or slip by unnoticed.
 """
 )

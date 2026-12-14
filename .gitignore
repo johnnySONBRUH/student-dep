@@ -1,4 +1,2 @@
-student_health_data.csv
-Depression Student Dataset.csv
-StressLevelDataset.csv
 __pycache__
+.pytest_cache

@@ -32,7 +32,6 @@ def trainHealth():
     x,y = data, data['Health_Risk_Level']
     x = x.drop(columns=['Stress_Level_Biosensor','Student_ID','Health_Risk_Level'])
     x,y = rus.fit_resample(x,y)
-    print(x,y)
     kf = KFold(n_splits=5,shuffle=True,random_state=42)
     for score in ['accuracy','recall_macro','precision_macro','f1_macro','roc_auc_ovr','neg_log_loss','average_precision_score_macro']:
         if score == 'average_precision_score_macro':

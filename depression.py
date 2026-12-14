@@ -29,6 +29,7 @@ def trainDepression():
     data['Depression'] = data['Depression'].map({'Yes':1,'No':0})
     x,y = data, data['Depression']
     x = x.drop(columns=['Depression'])
+    print(x.columns)
     kf = KFold(n_splits=5,shuffle=True,random_state=42)
     for score in ['accuracy','recall','precision','f1','roc_auc_ovr','neg_log_loss','average_precision']:
         scores = cross_val_score(model,x,y,cv=kf,scoring=score)
