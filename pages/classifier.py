@@ -207,12 +207,12 @@ def reset():
 def getHTML(inputs, totalRisks, categories):
     def readDict(d):
         res = []
-        for x in d.keys():
+        for x in d:
             if x != "result":
                 res.append(f"<h4>{x} : {d[x]}%</h4>")
         return "\n".join(res)
 
-    keys = totalRisks.keys()
+    totalRisks.keys()
     cat = defaultdict(list)
     for feature in inputs:
         cat[categories[feature][2]].append(
@@ -381,7 +381,7 @@ def getHTML(inputs, totalRisks, categories):
                     <span class="final-val">{totalRisks[k]['result']}</span>
                 </td>
             """
-                for k in totalRisks.keys()
+                for k in totalRisks
             ]
         )
     }
@@ -408,13 +408,13 @@ def render_prediction_form():
     )
     top_bar = st.empty()
     with top_bar.container(horizontal=True, horizontal_alignment="right"):
-        toggle = st.button(
+        st.button(
             f"{('light' if st.session_state.theme == 'light' else 'dark').title()} Mode",
             on_click=updateTheme,
             args=[st.session_state.theme],
             key="toggle",
         )
-        res = st.button("Reset", on_click=reset, key="reset")
+        st.button("Reset", on_click=reset, key="reset")
     MODEL_CONFIG = {
         "Depression": {
             "features": [
@@ -667,7 +667,7 @@ def render_prediction_form():
     if submitted:
         label = feature.replace("_", " ").title()
         with col2:
-            res_col1, res_col2 = st.columns([1, 1])
+            res_col1, _res_col2 = st.columns([1, 1])
             with res_col1:
                 st.subheader("📊 Assessment Results")
             models_raw = load_models()
@@ -764,13 +764,13 @@ def render_prediction_form():
                         st.error(f"Error evaluating {model_name}: {e}")
         top_bar.empty()
         with top_bar.container(horizontal=True, horizontal_alignment="right"):
-            toggle = st.button(
+            st.button(
                 f"{('light' if st.session_state.theme == 'light' else 'dark').title()} Mode",
                 on_click=updateTheme,
                 args=[st.session_state.theme],
                 key="toggle2",
             )
-            res = st.button("Reset", on_click=reset, key="reset2")
+            st.button("Reset", on_click=reset, key="reset2")
             st.download_button(
                 label="📥 Download PDF Report",
                 data=getPDF(getHTML(inputs, totalRisks, FEATURE_SPECS)),

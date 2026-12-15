@@ -1,5 +1,6 @@
 import os
 import py_compile
+import subprocess
 
 import joblib
 import numpy as np
@@ -29,12 +30,12 @@ def check_cols(dataset):
         oe = OrdinalEncoder(categories=[gender, sleep, diet])
         data[col_order_cat] = oe.fit_transform(data[col_order_cat])
         data["Depression"] = data["Depression"].map({"Yes": 1, "No": 0})
-        x, y = data, data["Depression"]
+        x, _y = data, data["Depression"]
         x = x.drop(columns=["Depression"])
     elif dataset == "stress":
         model = joblib.load('models/stress.pkl')
         data = pd.read_csv("StressLevelDataset.csv", index_col=False)
-        x, y = data, data["stress_level"]
+        x, _y = data, data["stress_level"]
         x = x.drop(columns=["depression", "stress_level", "blood_pressure"])
     elif dataset == "health":
         model = joblib.load('models/health.pkl')
@@ -47,7 +48,7 @@ def check_cols(dataset):
         risk = ["Low", "Moderate", "High"]
         oe = OrdinalEncoder(categories=[phys, sleep, mood, risk])
         data[col_order] = oe.fit_transform(data[col_order])
-        x, y = data, data["Health_Risk_Level"]
+        x, _y = data, data["Health_Risk_Level"]
         x = x.drop(
             columns=["Stress_Level_Biosensor", "Student_ID", "Health_Risk_Level"]
         )
@@ -65,6 +66,29 @@ def check_cols_nan(dataset):
         if data[col].hasnans:
             return True
     return False
+
+
+def test_important_files_present():
+    d = os.listdir()
+    assert '.gitignore' in d and 'requirements.txt' in d and 'packages.txt' in d
+
+def test_folders_present():
+    direc = os.listdir()
+    assert 'pages' in direc and 'models' in direc
+
+
+def test_files_present():
+    direc = os.listdir()
+    c = 0
+    for root, dire, files in os.walk("."):
+        for file in files:
+            if file.endswith(".py"):
+                c += 1
+    assert c == 11
+
+def test_datasets_present():
+    curr = os.listdir()
+    assert 'Depression Student Dataset.csv' in curr and 'StressLevelDataset.csv' in curr and 'student_health_data.csv' in curr
 
 
 @pytest.mark.parametrize("dataset", ["depression", "stress", "health"])
@@ -108,7 +132,23 @@ def test_util_load():
 def test_util_shap():
     model = RandomForestClassifier()
     x, y = pd.DataFrame(np.zeros((200, 1))), pd.DataFrame(["No", "Yes"] * 100).squeeze()
-    x_test, y_test = pd.DataFrame(np.zeros((1, 1))), ["No"]
+    x_test, _y_test = pd.DataFrame(np.zeros((1, 1))), ["No"]
     model.fit(x, y)
     pred = model.predict(x_test)
     assert get_shap("depression", model, x_test, pred)
+
+
+@pytest.mark.parametrize('name',['depression','health','stress'])
+def test_models_predict(name):
+    model = joblib.load(f'models/{name}.pkl')['model']
+    x = pd.DataFrame(np.zeros((1,model.n_features_in_)),columns=model.feature_names_in_)
+    model.predict(x)
+    print(model.predict(x))
+    assert True
+
+
+@pytest.mark.parametrize('name',['depression','health','stress'])
+def test_model_training(name):
+    filePath = f'{name}.py'
+    result = subprocess.run(['python',filePath])
+    assert result.returncode == 0

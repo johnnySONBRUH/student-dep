@@ -173,10 +173,10 @@ plt.rcParams["font.sans-serif"] = "DejaVu Sans"
 plt.rcParams["axes.edgecolor"] = "#CCCCCC"
 plt.rcParams["axes.linewidth"] = 0.8
 
-for x in plotLabels.keys():
+for x in plotLabels:
     os.makedirs(f"charts/{x}", exist_ok=True)
 
-    for y in plotData[x].keys():
+    for y in plotData[x]:
         plotLabels[x], plotData[x][y] = sortList(plotLabels[x], plotData[x][y])
         fig, ax = plt.subplots(figsize=(8, 5))
         bars = ax.bar(
